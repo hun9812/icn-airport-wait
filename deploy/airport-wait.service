@@ -1,0 +1,9 @@
+[Unit]
+Description=Collect Incheon airport wait data
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ICN_congestion_projects
+EnvironmentFile=%h/ICN_congestion_projects/.env
+ExecStart=%h/ICN_congestion_projects/.venv/bin/python -m airport_wait.main
+TimeoutStartSec=60
