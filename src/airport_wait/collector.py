@@ -1,12 +1,20 @@
 from collections.abc import Callable
+# Callable[[int, str], bool] : function gets int, str as input parameter, return bool
+
 from datetime import datetime
+
 from typing import Protocol
 
 class Source(Protocol):
     def fetch(self) -> bytes: ...
 
+
+# Protocol 로 save() method가 있으면 Rawstore로 인정한다.
+# def store(store: Rawstore):
 class Rawstore(Protocol):
     def save(self, raw: bytes, collected_at: datetime) -> None: ...
+
+
 
 class Collector:
     def __init__(self, source: Source, store: Rawstore, clock: Callable[[], datetime]) -> None:

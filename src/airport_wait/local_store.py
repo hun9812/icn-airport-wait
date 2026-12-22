@@ -1,6 +1,8 @@
 from datetime import datetime
-from pathlib import Path
 
+from pathlib import Path
+# 경로를 str이 아닌 object로 다룰 수 있음.
+# / 연산자로 경로를 합칠 수 있음. 원래는 os.path.join()
 
 class LocalRawStore:
     def __init__(self, base_dir: Path) -> None:
