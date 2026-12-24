@@ -17,7 +17,7 @@ def make_source(status_code: int, body: bytes) -> IncheonApiSource:
          return httpx.Response(status_code, content=body)
 
     client = httpx.Client(transport=httpx.MockTransport(handler))
-    return IncheonApiSource(service_key='test-key', client=client)
+    return IncheonApiSource(url="https://example.test/t1", service_key='test-key', client=client)
 
 
 def test_fetch_returns_raw_response():
@@ -39,3 +39,18 @@ def test_fetch_raises_when_status_is_200_but_body_is_error():
 
     with pytest.raises(ApiError):
         source.fetch()
+
+def test_fetch_calls_given_url():
+    body = (FIXTURES / "congestion_t1.json").read_bytes()
+    called_paths = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        called_paths.append(request.url.path)
+        return httpx.Response(200, content=body)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    source = IncheonApiSource(url="https://example.test/t2", service_key="test-key", client=client)
+
+    source.fetch()
+
+    assert called_paths == ["/t2"]

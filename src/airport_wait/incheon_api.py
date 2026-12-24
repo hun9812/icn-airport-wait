@@ -1,19 +1,21 @@
 import httpx
 
+T1_URL = "https://apis.data.go.kr/B551177/statusOfDepartureCongestion/getDepartureCongestion"
+
 class ApiError(Exception):
     """abnormal API error"""
 
 
 class IncheonApiSource:
-    URL = "https://apis.data.go.kr/B551177/statusOfDepartureCongestion/getDepartureCongestion"
 
-    def __init__(self, service_key: str, client: httpx.Client) -> None:
+    def __init__(self, url: str, service_key: str, client: httpx.Client) -> None:
+        self._url = url
         self._service_key = service_key
         self._client = client
 
     def fetch(self) -> bytes:
         response = self._client.get(
-            self.URL,
+            self._url,
             params={
                 "serviceKey": self._service_key,
                 "type": "json",
