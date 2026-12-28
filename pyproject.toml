@@ -1,7 +1,7 @@
 [project]
 name = "airport-wait"
 version = "0.1.0"
-description = "Add your description here"
+description = "Collects Incheon Airport departure wait times every 2 minutes"
 readme = "README.md"
 authors = [
     { name = "hun", email = "ihyh1231@naver.com" }
@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-airport-wait = "airport_wait:main"
+airport-wait = "airport_wait.main:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
